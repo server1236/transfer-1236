@@ -609,22 +609,40 @@ function formatShorthand(num){
 
 // ---------- excel export ----------
 document.getElementById("btnExport").addEventListener("click", ()=>{
+  const troopNameMap = { tanks:"Tanks", missiles:"Missiles", aircraft:"Aircraft" };
   const rows = Object.values(lastData).map(e=>({
-    Name: e.name,
-    "Current Server": e.server,
-    "Current Alliance": e.currentAlliance,
-    "Interested Alliance": e.interestedAlliance,
-    "Hero Power": e.power,
-    "First Squad Power": e.troop1Power,
-    Troops: (e.troops||[]).join(", "),
-    Kills: e.kills,
-    "Seat Color": e.seatColor,
-    "Professional Level": e.profLevel,
-    "Notes": e.extra,
+    Name: e.name || "",
+    "Current Server": e.server || "",
+    "Current Alliance": e.currentAlliance || "",
+    "Interested Alliance": e.interestedAlliance || "",
+    "Hero Power": formatShorthand(e.power),
+    "First Squad Power": formatShorthand(e.troop1Power),
+    Troops: (e.troops||[]).map(t=>troopNameMap[t]||t).join(", "),
+    Kills: formatShorthand(e.kills),
+    "Seat Color": e.seatColor ? e.seatColor.charAt(0).toUpperCase()+e.seatColor.slice(1) : "",
+    "Professional Level": e.profLevel || "",
+    "Notes": e.extra || "",
     "Submitted At": e.submittedAt ? new Date(e.submittedAt).toLocaleString() : ""
   }));
   if(rows.length === 0) return;
-  const ws = XLSX.utils.json_to_sheet(rows);
+  const headers = ["Name","Current Server","Current Alliance","Interested Alliance","Hero Power","First Squad Power","Troops","Kills","Seat Color","Professional Level","Notes","Submitted At"];
+  const ws = XLSX.utils.json_to_sheet(rows, { header: headers });
+  ws["!cols"] = [
+    { wch: 16 }, // Name
+    { wch: 12 }, // Current Server
+    { wch: 15 }, // Current Alliance
+    { wch: 16 }, // Interested Alliance
+    { wch: 11 }, // Hero Power
+    { wch: 14 }, // First Squad Power
+    { wch: 20 }, // Troops
+    { wch: 10 }, // Kills
+    { wch: 10 }, // Seat Color
+    { wch: 15 }, // Professional Level
+    { wch: 28 }, // Notes
+    { wch: 18 }  // Submitted At
+  ];
+  ws["!freeze"] = { xSplit: 0, ySplit: 1 };
+  ws["!views"] = [{ state: "frozen", ySplit: 1 }];
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, "Server 1236");
   XLSX.writeFile(wb, "server-1236-transfers.xlsx");
