@@ -643,9 +643,26 @@ document.getElementById("btnExport").addEventListener("click", ()=>{
   ];
   ws["!freeze"] = { xSplit: 0, ySplit: 1 };
   ws["!views"] = [{ state: "frozen", ySplit: 1 }];
+  ws["!autofilter"] = { ref: ws["!ref"] };
+
+  // Style the header row: bold white text on a themed background
+  headers.forEach((h, i)=>{
+    const cellRef = XLSX.utils.encode_cell({ r: 0, c: i });
+    if(ws[cellRef]){
+      ws[cellRef].s = {
+        font: { bold: true, color: { rgb: "FFFFFF" } },
+        fill: { patternType: "solid", fgColor: { rgb: "C4482E" } },
+        alignment: { horizontal: "center", vertical: "center" },
+        border: {
+          bottom: { style: "thin", color: { rgb: "8A6A44" } }
+        }
+      };
+    }
+  });
+
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, "Server 1236");
-  XLSX.writeFile(wb, "server-1236-transfers.xlsx");
+  XLSX.writeFile(wb, "server-1236-transfers.xlsx", { cellStyles: true });
 });
 
 applyLang("en");
