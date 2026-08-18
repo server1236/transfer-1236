@@ -133,6 +133,12 @@
   .troop-pill svg{width:13px; height:13px; fill:var(--signal-bright); flex-shrink:0;}
   .empty-state{text-align:center; padding:60px 20px; color:var(--sand-500); font-size:0.85rem;}
   .del-btn{background:none; border:none; color:var(--sand-700); cursor:pointer; font-size:0.9rem;}
+  .notes-cell{
+    display:block; max-width:150px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    cursor:pointer; text-decoration:underline dotted var(--sand-700); text-underline-offset:3px;
+  }
+  td{ max-width:180px; }
+  td.power-val, td:has(.troop-pill){ max-width:none; }
   .del-btn:hover{color:var(--signal);}
   ::placeholder{color:var(--sand-700);}
   .table-wrap{overflow-x:auto;}
@@ -579,9 +585,9 @@ function renderTable(data){
       <td>${formatShorthand(e.troop1Power)}</td>
       <td>${troopLabels}</td>
       <td>${formatShorthand(e.kills)}</td>
-      <td>${escapeHtml(seatLabel)}</td>
+      <td><span class="notes-cell" style="text-decoration:none; cursor:default;" title="${escapeHtml(seatLabel)}">${escapeHtml(seatLabel)}</span></td>
       <td>${escapeHtml(e.profLevel||"")}</td>
-      <td>${escapeHtml(e.extra||"")}</td>
+      <td><span class="notes-cell" title="${escapeHtml(e.extra||"")}" data-fulltext="${escapeHtml(e.extra||"")}">${escapeHtml(e.extra||"")}</span></td>
       <td><button class="del-btn" data-key="${key}">✕</button></td>
     `;
     tbody.appendChild(tr);
@@ -591,6 +597,12 @@ function renderTable(data){
       if(confirm(i18n[currentLang].confirmDel)){
         ref.child(btn.dataset.key).remove();
       }
+    });
+  });
+  tbody.querySelectorAll(".notes-cell").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const full = el.dataset.fulltext;
+      if(full) alert(full);
     });
   });
 }
@@ -636,7 +648,7 @@ document.getElementById("btnExport").addEventListener("click", ()=>{
     { wch: 14 }, // First Squad Power
     { wch: 20 }, // Troops
     { wch: 10 }, // Kills
-    { wch: 10 }, // Seat Color
+    { wch: 24 }, // Seat Color
     { wch: 15 }, // Professional Level
     { wch: 28 }, // Notes
     { wch: 18 }  // Submitted At
@@ -644,6 +656,19 @@ document.getElementById("btnExport").addEventListener("click", ()=>{
   ws["!freeze"] = { xSplit: 0, ySplit: 1 };
   ws["!views"] = [{ state: "frozen", ySplit: 1 }];
   ws["!autofilter"] = { ref: ws["!ref"] };
+  ws["!rows"] = rows.map(()=>({ hpx: 20 })); // fixed row height so long notes don't blow up rows
+  ws["!rows"].unshift({ hpx: 22 }); // header row height
+
+  // Ensure body cells don't wrap text (keeps long notes on one line, truncated visually)
+  const range = XLSX.utils.decode_range(ws["!ref"]);
+  for(let r = 1; r <= range.e.r; r++){
+    for(let c = 0; c <= range.e.c; c++){
+      const cellRef = XLSX.utils.encode_cell({ r, c });
+      if(ws[cellRef]){
+        ws[cellRef].s = { alignment: { wrapText: false, vertical: "center" } };
+      }
+    }
+  }
 
   // Style the header row: bold white text on a themed background
   headers.forEach((h, i)=>{
