@@ -567,7 +567,14 @@ function renderTable(data){
   const keys = Object.keys(data);
   countNum.textContent = keys.length;
   empty.style.display = keys.length === 0 ? "block" : "none";
-  keys.sort((a,b)=> (data[b].submittedAt||0) - (data[a].submittedAt||0));
+  const seatOrder = { gold: 0, purple: 1, blue: 2, white: 3 };
+  const seatDot = { gold:"#d4af37", purple:"#8e44ad", blue:"#3b82f6", white:"#e8e0d0" };
+  keys.sort((a,b)=>{
+    const orderA = seatOrder[data[a].seatColor] ?? 99;
+    const orderB = seatOrder[data[b].seatColor] ?? 99;
+    if(orderA !== orderB) return orderA - orderB;
+    return (data[b].submittedAt||0) - (data[a].submittedAt||0);
+  });
   keys.forEach(key=>{
     const e = data[key];
     const tr = document.createElement("tr");
@@ -576,6 +583,7 @@ function renderTable(data){
       return `<span class="troop-pill">${troopIcons[t]||""}${label}</span>`;
     }).join(" ");
     const seatLabel = e.seatColor ? (i18n[currentLang]["seat"+e.seatColor.charAt(0).toUpperCase()+e.seatColor.slice(1)] || e.seatColor) : "";
+    const dotColor = seatDot[e.seatColor] || "transparent";
     tr.innerHTML = `
       <td>${escapeHtml(e.name||"")}</td>
       <td>${escapeHtml(e.server||"")}</td>
@@ -585,7 +593,7 @@ function renderTable(data){
       <td>${formatShorthand(e.troop1Power)}</td>
       <td>${troopLabels}</td>
       <td>${formatShorthand(e.kills)}</td>
-      <td><span class="notes-cell" style="text-decoration:none; cursor:default;" title="${escapeHtml(seatLabel)}">${escapeHtml(seatLabel)}</span></td>
+      <td><span class="notes-cell" style="text-decoration:none; cursor:default;" title="${escapeHtml(seatLabel)}"><span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:${dotColor}; border:1px solid rgba(0,0,0,0.3); margin-right:6px; vertical-align:middle;"></span>${escapeHtml(seatLabel)}</span></td>
       <td>${escapeHtml(e.profLevel||"")}</td>
       <td><span class="notes-cell" title="${escapeHtml(e.extra||"")}" data-fulltext="${escapeHtml(e.extra||"")}">${escapeHtml(e.extra||"")}</span></td>
       <td><button class="del-btn" data-key="${key}">✕</button></td>
@@ -622,7 +630,16 @@ function formatShorthand(num){
 // ---------- excel export ----------
 document.getElementById("btnExport").addEventListener("click", ()=>{
   const troopNameMap = { tanks:"Tanks", missiles:"Missiles", aircraft:"Aircraft" };
-  const rows = Object.values(lastData).map(e=>({
+  const seatOrder = { gold: 0, purple: 1, blue: 2, white: 3 };
+  const seatFill = { gold:"FFD700", purple:"8E44AD", blue:"3B82F6", white:"E8E0D0" };
+  const seatFontColor = { gold:"3A2E00", purple:"FFFFFF", blue:"FFFFFF", white:"3A2E00" };
+  const sortedEntries = Object.values(lastData).sort((a,b)=>{
+    const orderA = seatOrder[a.seatColor] ?? 99;
+    const orderB = seatOrder[b.seatColor] ?? 99;
+    if(orderA !== orderB) return orderA - orderB;
+    return (b.submittedAt||0) - (a.submittedAt||0);
+  });
+  const rows = sortedEntries.map(e=>({
     Name: e.name || "",
     "Current Server": e.server || "",
     "Current Alliance": e.currentAlliance || "",
@@ -661,11 +678,24 @@ document.getElementById("btnExport").addEventListener("click", ()=>{
 
   // Ensure body cells don't wrap text (keeps long notes on one line, truncated visually)
   const range = XLSX.utils.decode_range(ws["!ref"]);
+  const seatColIdx = headers.indexOf("Seat Color");
   for(let r = 1; r <= range.e.r; r++){
     for(let c = 0; c <= range.e.c; c++){
       const cellRef = XLSX.utils.encode_cell({ r, c });
       if(ws[cellRef]){
         ws[cellRef].s = { alignment: { wrapText: false, vertical: "center" } };
+      }
+    }
+    // color the Seat Color cell to match that player's tier
+    const seatColorKey = sortedEntries[r-1] ? sortedEntries[r-1].seatColor : null;
+    if(seatColorKey && seatFill[seatColorKey]){
+      const seatCellRef = XLSX.utils.encode_cell({ r, c: seatColIdx });
+      if(ws[seatCellRef]){
+        ws[seatCellRef].s = {
+          alignment: { wrapText: false, vertical: "center", horizontal: "center" },
+          font: { bold: true, color: { rgb: seatFontColor[seatColorKey] } },
+          fill: { patternType: "solid", fgColor: { rgb: seatFill[seatColorKey] } }
+        };
       }
     }
   }
