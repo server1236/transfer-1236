@@ -585,7 +585,7 @@ function renderTable(data){
     const seatLabel = e.seatColor ? (i18n[currentLang]["seat"+e.seatColor.charAt(0).toUpperCase()+e.seatColor.slice(1)] || e.seatColor) : "";
     const dotColor = seatDot[e.seatColor] || "transparent";
     tr.innerHTML = `
-      <td>${escapeHtml(e.name||"")}</td>
+      <td><span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:${dotColor}; border:1px solid rgba(0,0,0,0.3); margin-right:7px; vertical-align:middle;" title="${escapeHtml(seatLabel)}"></span>${escapeHtml(e.name||"")}</td>
       <td>${escapeHtml(e.server||"")}</td>
       <td>${escapeHtml(e.currentAlliance||"")}</td>
       <td>${escapeHtml(e.interestedAlliance||"")}</td>
@@ -593,7 +593,7 @@ function renderTable(data){
       <td>${formatShorthand(e.troop1Power)}</td>
       <td>${troopLabels}</td>
       <td>${formatShorthand(e.kills)}</td>
-      <td><span class="notes-cell" style="text-decoration:none; cursor:default;" title="${escapeHtml(seatLabel)}"><span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:${dotColor}; border:1px solid rgba(0,0,0,0.3); margin-right:6px; vertical-align:middle;"></span>${escapeHtml(seatLabel)}</span></td>
+      <td><span class="notes-cell" style="text-decoration:none; cursor:default;" title="${escapeHtml(seatLabel)}">${escapeHtml(seatLabel)}</span></td>
       <td>${escapeHtml(e.profLevel||"")}</td>
       <td><span class="notes-cell" title="${escapeHtml(e.extra||"")}" data-fulltext="${escapeHtml(e.extra||"")}">${escapeHtml(e.extra||"")}</span></td>
       <td><button class="del-btn" data-key="${key}">✕</button></td>
