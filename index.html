@@ -139,6 +139,11 @@
   }
   td{ max-width:180px; }
   td.power-val, td:has(.troop-pill){ max-width:none; }
+  .seat-select{
+    background:var(--sand-900); border:1px solid var(--sand-700); color:var(--sand-100);
+    font-family:inherit; font-size:0.78rem; padding:4px 6px; border-radius:2px; max-width:150px; cursor:pointer;
+  }
+  .seat-select:focus{border-color:var(--signal-bright); outline:none;}
   .del-btn:hover{color:var(--signal);}
   ::placeholder{color:var(--sand-700);}
   .table-wrap{overflow-x:auto;}
@@ -593,7 +598,14 @@ function renderTable(data){
       <td>${formatShorthand(e.troop1Power)}</td>
       <td>${troopLabels}</td>
       <td>${formatShorthand(e.kills)}</td>
-      <td><span class="notes-cell" style="text-decoration:none; cursor:default;" title="${escapeHtml(seatLabel)}">${escapeHtml(seatLabel)}</span></td>
+      <td>
+        <select class="seat-select" data-key="${key}">
+          <option value="gold" ${e.seatColor==="gold"?"selected":""}>${i18n[currentLang].seatGold}</option>
+          <option value="purple" ${e.seatColor==="purple"?"selected":""}>${i18n[currentLang].seatPurple}</option>
+          <option value="blue" ${e.seatColor==="blue"?"selected":""}>${i18n[currentLang].seatBlue}</option>
+          <option value="white" ${e.seatColor==="white"?"selected":""}>${i18n[currentLang].seatWhite}</option>
+        </select>
+      </td>
       <td>${escapeHtml(e.profLevel||"")}</td>
       <td><span class="notes-cell" title="${escapeHtml(e.extra||"")}" data-fulltext="${escapeHtml(e.extra||"")}">${escapeHtml(e.extra||"")}</span></td>
       <td><button class="del-btn" data-key="${key}">✕</button></td>
@@ -611,6 +623,11 @@ function renderTable(data){
     el.addEventListener("click", ()=>{
       const full = el.dataset.fulltext;
       if(full) alert(full);
+    });
+  });
+  tbody.querySelectorAll(".seat-select").forEach(sel=>{
+    sel.addEventListener("change", ()=>{
+      ref.child(sel.dataset.key).update({ seatColor: sel.value });
     });
   });
 }
