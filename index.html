@@ -245,7 +245,6 @@
     <div class="field">
       <label data-i18n="labelSeatColor">Seat Color</label>
       <div class="radio-group" id="seatColorGroup">
-        <div class="radio-option" data-seat="gold"><span class="radio-dot"></span><span data-i18n="seatGold">Gold</span></div>
         <div class="radio-option" data-seat="purple"><span class="radio-dot"></span><span data-i18n="seatPurple">Purple</span></div>
         <div class="radio-option" data-seat="blue"><span class="radio-dot"></span><span data-i18n="seatBlue">Blue</span></div>
         <div class="radio-option" data-seat="white"><span class="radio-dot"></span><span data-i18n="seatWhite">White</span></div>
@@ -348,7 +347,7 @@ const i18n = {
     labelTroops:"Tipos de Tropas", troopTanks:"Tanques", troopMissiles:"Mísseis", troopAircraft:"Aeronaves",
     labelKills:"Abates", phKills:"Ex: 1k ou 1M ou 1G",
     shorthandHint:"Pode usar k (mil), M (milhão) ou G (bilhão) — ex: 1k ou 1M ou 1G",
-    labelSeatColor:"Cor do Assento", seatGold:"Dourado", seatPurple:"Roxo (195m-245m PTH)", seatBlue:"Azul (145m-195m PTH)", seatWhite:"Branco (<145m PTH)",
+    labelSeatColor:"Cor do Assento", seatPurple:"Roxo (195m-245m PTH)", seatBlue:"Azul (145m-195m PTH)", seatWhite:"Branco (<145m PTH)",
     labelProfLevel:"Nível Profissional", phProfLevel:"",
     labelExtra:"Algo mais que devemos saber?", phExtra:"Opcional",
     btnSubmit:"Enviar Cadastro",
@@ -375,7 +374,7 @@ const i18n = {
     labelTroops:"Troop Types", troopTanks:"Tanks", troopMissiles:"Missiles", troopAircraft:"Aircraft",
     labelKills:"Kills", phKills:"E.g. 1k or 1M or 1G",
     shorthandHint:"You can use k (thousand), M (million), or G (billion) — e.g. 1k or 1M or 1G",
-    labelSeatColor:"Seat Color", seatGold:"Gold", seatPurple:"Purple (195m-245m THP)", seatBlue:"Blue (145m-195m THP)", seatWhite:"White (<145m THP)",
+    labelSeatColor:"Seat Color", seatPurple:"Purple (195m-245m THP)", seatBlue:"Blue (145m-195m THP)", seatWhite:"White (<145m THP)",
     labelProfLevel:"Professional Level", phProfLevel:"",
     labelExtra:"Anything else we should know?", phExtra:"Optional",
     btnSubmit:"Submit Registration",
@@ -402,7 +401,7 @@ const i18n = {
     labelTroops:"Tipos de Tropas", troopTanks:"Tanques", troopMissiles:"Misiles", troopAircraft:"Aeronaves",
     labelKills:"Bajas", phKills:"Ej: 1k o 1M o 1G",
     shorthandHint:"Puede usar k (mil), M (millón) o G (mil millones) — ej: 1k o 1M o 1G",
-    labelSeatColor:"Color del Asiento", seatGold:"Dorado", seatPurple:"Morado (195m-245m PTH)", seatBlue:"Azul (145m-195m PTH)", seatWhite:"Blanco (<145m PTH)",
+    labelSeatColor:"Color del Asiento", seatPurple:"Morado (195m-245m PTH)", seatBlue:"Azul (145m-195m PTH)", seatWhite:"Blanco (<145m PTH)",
     labelProfLevel:"Nivel Profesional", phProfLevel:"",
     labelExtra:"¿Algo más que debamos saber?", phExtra:"Opcional",
     btnSubmit:"Enviar Registro",
@@ -600,7 +599,6 @@ function renderTable(data){
       <td>${formatShorthand(e.kills)}</td>
       <td>
         <select class="seat-select" data-key="${key}">
-          <option value="gold" ${e.seatColor==="gold"?"selected":""}>${i18n[currentLang].seatGold}</option>
           <option value="purple" ${e.seatColor==="purple"?"selected":""}>${i18n[currentLang].seatPurple}</option>
           <option value="blue" ${e.seatColor==="blue"?"selected":""}>${i18n[currentLang].seatBlue}</option>
           <option value="white" ${e.seatColor==="white"?"selected":""}>${i18n[currentLang].seatWhite}</option>
