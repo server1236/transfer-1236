@@ -571,13 +571,13 @@ function renderTable(data){
   const keys = Object.keys(data);
   countNum.textContent = keys.length;
   empty.style.display = keys.length === 0 ? "block" : "none";
-  const seatOrder = { gold: 0, purple: 1, blue: 2, white: 3 };
+  const seatOrder = { purple: 0, blue: 1, white: 2 };
   const seatDot = { gold:"#d4af37", purple:"#8e44ad", blue:"#3b82f6", white:"#e8e0d0" };
   keys.sort((a,b)=>{
     const orderA = seatOrder[data[a].seatColor] ?? 99;
     const orderB = seatOrder[data[b].seatColor] ?? 99;
     if(orderA !== orderB) return orderA - orderB;
-    return (data[b].submittedAt||0) - (data[a].submittedAt||0);
+    return (data[b].troop1Power||0) - (data[a].troop1Power||0);
   });
   keys.forEach(key=>{
     const e = data[key];
@@ -645,14 +645,14 @@ function formatShorthand(num){
 // ---------- excel export ----------
 document.getElementById("btnExport").addEventListener("click", ()=>{
   const troopNameMap = { tanks:"Tanks", missiles:"Missiles", aircraft:"Aircraft" };
-  const seatOrder = { gold: 0, purple: 1, blue: 2, white: 3 };
+  const seatOrder = { purple: 0, blue: 1, white: 2 };
   const seatFill = { gold:"FFD700", purple:"8E44AD", blue:"3B82F6", white:"E8E0D0" };
   const seatFontColor = { gold:"3A2E00", purple:"FFFFFF", blue:"FFFFFF", white:"3A2E00" };
   const sortedEntries = Object.values(lastData).sort((a,b)=>{
     const orderA = seatOrder[a.seatColor] ?? 99;
     const orderB = seatOrder[b.seatColor] ?? 99;
     if(orderA !== orderB) return orderA - orderB;
-    return (b.submittedAt||0) - (a.submittedAt||0);
+    return (b.troop1Power||0) - (a.troop1Power||0);
   });
   const rows = sortedEntries.map(e=>({
     Name: e.name || "",
