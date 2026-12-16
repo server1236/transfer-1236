@@ -9,16 +9,16 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
   :root{
-    --sand-950:#1a1410;
-    --sand-900:#241b14;
-    --sand-800:#332619;
-    --sand-700:#4a3826;
-    --sand-500:#8a6a44;
-    --sand-300:#c9a877;
-    --sand-100:#e8dcc4;
-    --sand-050:#f4ecd8;
+    --sand-950:#faf6ee;
+    --sand-900:#ffffff;
+    --sand-800:#efe6d3;
+    --sand-700:#d6c7a8;
+    --sand-500:#7a6038;
+    --sand-300:#5a4526;
+    --sand-100:#2b2116;
+    --sand-050:#1a1410;
     --signal:#c4482e;
-    --signal-bright:#e8623f;
+    --signal-bright:#d04a28;
     --ok:#5c8a5c;
     font-size:16px;
   }
@@ -27,15 +27,15 @@
     margin:0;
     min-height:100vh;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(196,72,46,0.15), transparent),
-      linear-gradient(180deg, var(--sand-950), #100c09 60%);
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(196,72,46,0.10), transparent),
+      linear-gradient(180deg, var(--sand-950), #f0e8d6 60%);
     color:var(--sand-100);
     font-family:'Courier New', ui-monospace, monospace;
     padding:0;
   }
   .scanlines{
     position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.03;
-    background:repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 3px);
+    background:repeating-linear-gradient(0deg, #000 0px, #000 1px, transparent 1px, transparent 3px);
   }
   header{
     position:relative; z-index:1;
@@ -106,8 +106,8 @@
   .submit-btn:hover{background:var(--signal-bright);}
   .submit-btn:disabled{background:var(--sand-700); color:var(--sand-500); cursor:not-allowed;}
   .msg{padding:12px 14px; border-radius:2px; font-size:0.82rem; margin-top:16px; display:none;}
-  .msg.ok{display:block; background:rgba(92,138,92,0.15); border:1px solid var(--ok); color:#a8c9a8;}
-  .msg.err{display:block; background:rgba(196,72,46,0.15); border:1px solid var(--signal); color:#e8a894;}
+  .msg.ok{display:block; background:rgba(92,138,92,0.15); border:1px solid var(--ok); color:#2f5f2f;}
+  .msg.err{display:block; background:rgba(196,72,46,0.15); border:1px solid var(--signal); color:#8a2a15;}
   .pin-box{max-width:280px; margin:60px auto; text-align:center;}
   .pin-box p{color:var(--sand-500); font-size:0.8rem; margin-bottom:16px;}
   .admin-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;}
@@ -193,7 +193,7 @@
     </div>
     <div class="field">
       <label data-i18n="labelServer">Current Server</label>
-      <input type="text" id="inpServer" placeholder="Ex: 1198" data-i18n-ph="phServer">
+      <input type="text" id="inpServer" placeholder="Ex: 1236" data-i18n-ph="phServer">
     </div>
     <div class="field">
       <label data-i18n="labelCurrentAlliance">Current Alliance</label>
@@ -245,10 +245,11 @@
     <div class="field">
       <label data-i18n="labelSeatColor">Seat Color</label>
       <div class="radio-group" id="seatColorGroup">
-        <div class="radio-option" data-seat="purple"><span class="radio-dot"></span><span data-i18n="seatPurple">Purple</span></div>
-        <div class="radio-option" data-seat="blue"><span class="radio-dot"></span><span data-i18n="seatBlue">Blue</span></div>
-        <div class="radio-option" data-seat="white"><span class="radio-dot"></span><span data-i18n="seatWhite">White</span></div>
+        <div class="radio-option" data-seat="purple"><span class="radio-dot"></span><span data-i18n="seatPurple">Purple (270m+ THP) *</span></div>
+        <div class="radio-option" data-seat="blue"><span class="radio-dot"></span><span data-i18n="seatBlue">Blue (190m-270m THP) *</span></div>
+        <div class="radio-option" data-seat="white"><span class="radio-dot"></span><span data-i18n="seatWhite">White (<190m THP) *</span></div>
       </div>
+      <p style="font-size:0.7rem; color:var(--sand-500); line-height:1.5; margin:10px 0 0;" data-i18n="seatNote">* Estimated values. They may change depending on the transfer group and the information shown in-game, which is what the seat color is based on.</p>
     </div>
     <div class="field">
       <label data-i18n="labelProfLevel">Professional Level</label>
@@ -335,11 +336,12 @@ document.getElementById("adminAreaLink").addEventListener("click", (e)=>{
 // ---------- i18n ----------
 const i18n = {
   pt:{
+    seatNote:"* Valores estimados. Podem mudar conforme o grupo de transferência e as informações exibidas no jogo, que são a base para a escolha da cor do assento.",
     eyebrow:"Cadastro de Transferência", subtitle:"Entrada de Jogadores",
     introMsg:"Procurando jogadores fortes, ativos e engajados para o Server 1236! Se você quer fazer parte de um server competitivo com boa vibe, deixa suas informações abaixo. 🔥🏆",
     tabRegister:"Cadastrar", tabAdmin:"Admin", adminAreaLink:"🛡️ Área Admin",
     labelName:"Nome do Jogador", phName:"Ex: DesertFox",
-    labelServer:"Servidor Atual", phServer:"Ex: 1198",
+    labelServer:"Servidor Atual", phServer:"Ex: 1236",
     labelCurrentAlliance:"Aliança Atual", phCurrentAlliance:"Ex: H03s",
     labelInterestedAlliance:"Qual aliança você tem interesse?", phInterestedAlliance:"Ex: H03s",
     labelPower:"Poder Total do Herói (PTH)", phPower:"Ex: 1k ou 1M ou 1G",
@@ -347,7 +349,7 @@ const i18n = {
     labelTroops:"Tipos de Tropas", troopTanks:"Tanques", troopMissiles:"Mísseis", troopAircraft:"Aeronaves",
     labelKills:"Abates", phKills:"Ex: 1k ou 1M ou 1G",
     shorthandHint:"Pode usar k (mil), M (milhão) ou G (bilhão) — ex: 1k ou 1M ou 1G",
-    labelSeatColor:"Cor do Assento", seatPurple:"Roxo (195m-245m PTH)", seatBlue:"Azul (145m-195m PTH)", seatWhite:"Branco (<145m PTH)",
+    labelSeatColor:"Cor do Assento", seatPurple:"Roxo (270m+ PTH) *", seatBlue:"Azul (190m-270m PTH) *", seatWhite:"Branco (<190m PTH) *",
     labelProfLevel:"Nível Profissional", phProfLevel:"",
     labelExtra:"Algo mais que devemos saber?", phExtra:"Opcional",
     btnSubmit:"Enviar Cadastro",
@@ -362,11 +364,12 @@ const i18n = {
     confirmDel:"Excluir este cadastro?"
   },
   en:{
+    seatNote:"* Estimated values. They may change depending on the transfer group and the information shown in-game, which is what the seat color is based on.",
     eyebrow:"Server Transfer Intake", subtitle:"Incoming Roster",
     introMsg:"Looking for strong, active, and fun players for Server 1236! If you want to be part of a competitive server with good vibes, drop your info below. 🔥🏆",
     tabRegister:"Register", tabAdmin:"Admin", adminAreaLink:"🛡️ Admin area",
     labelName:"Player Name", phName:"E.g. DesertFox",
-    labelServer:"Current Server", phServer:"E.g. 1198",
+    labelServer:"Current Server", phServer:"E.g. 1236",
     labelCurrentAlliance:"Current Alliance", phCurrentAlliance:"E.g. H03s",
     labelInterestedAlliance:"Which alliance are you interested in?", phInterestedAlliance:"E.g. H03s",
     labelPower:"Total Hero Power (THP)", phPower:"E.g. 1k or 1M or 1G",
@@ -374,7 +377,7 @@ const i18n = {
     labelTroops:"Troop Types", troopTanks:"Tanks", troopMissiles:"Missiles", troopAircraft:"Aircraft",
     labelKills:"Kills", phKills:"E.g. 1k or 1M or 1G",
     shorthandHint:"You can use k (thousand), M (million), or G (billion) — e.g. 1k or 1M or 1G",
-    labelSeatColor:"Seat Color", seatPurple:"Purple (195m-245m THP)", seatBlue:"Blue (145m-195m THP)", seatWhite:"White (<145m THP)",
+    labelSeatColor:"Seat Color", seatPurple:"Purple (270m+ THP) *", seatBlue:"Blue (190m-270m THP) *", seatWhite:"White (<190m THP) *",
     labelProfLevel:"Professional Level", phProfLevel:"",
     labelExtra:"Anything else we should know?", phExtra:"Optional",
     btnSubmit:"Submit Registration",
@@ -389,11 +392,12 @@ const i18n = {
     confirmDel:"Delete this registration?"
   },
   es:{
+    seatNote:"* Valores estimados. Pueden cambiar según el grupo de transferencia y la información mostrada en el juego, que es la base para elegir el color del asiento.",
     eyebrow:"Registro de Transferencia", subtitle:"Ingreso de Jugadores",
     introMsg:"¡Buscando jugadores fuertes, activos y comprometidos para el Server 1236! Si quieres ser parte de un servidor competitivo con buena vibra, deja tu información abajo. 🔥🏆",
     tabRegister:"Registrar", tabAdmin:"Admin", adminAreaLink:"🛡️ Área Admin",
     labelName:"Nombre del Jugador", phName:"Ej: DesertFox",
-    labelServer:"Servidor Actual", phServer:"Ej: 1198",
+    labelServer:"Servidor Actual", phServer:"Ej: 1236",
     labelCurrentAlliance:"Alianza Actual", phCurrentAlliance:"Ej: H03s",
     labelInterestedAlliance:"¿En qué alianza está interesado?", phInterestedAlliance:"Ej: H03s",
     labelPower:"Poder Total del Héroe (PTH)", phPower:"Ej: 1k o 1M o 1G",
@@ -401,7 +405,7 @@ const i18n = {
     labelTroops:"Tipos de Tropas", troopTanks:"Tanques", troopMissiles:"Misiles", troopAircraft:"Aeronaves",
     labelKills:"Bajas", phKills:"Ej: 1k o 1M o 1G",
     shorthandHint:"Puede usar k (mil), M (millón) o G (mil millones) — ej: 1k o 1M o 1G",
-    labelSeatColor:"Color del Asiento", seatPurple:"Morado (195m-245m PTH)", seatBlue:"Azul (145m-195m PTH)", seatWhite:"Blanco (<145m PTH)",
+    labelSeatColor:"Color del Asiento", seatPurple:"Morado (270m+ PTH) *", seatBlue:"Azul (190m-270m PTH) *", seatWhite:"Blanco (<190m PTH) *",
     labelProfLevel:"Nivel Profesional", phProfLevel:"",
     labelExtra:"¿Algo más que debamos saber?", phExtra:"Opcional",
     btnSubmit:"Enviar Registro",
